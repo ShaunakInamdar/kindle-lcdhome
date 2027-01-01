@@ -8,7 +8,7 @@ local Update = {}
 
 -- Raw base of the PUBLIC plugin repo (no token needed). Trailing slash required.
 Update.BASE = "https://raw.githubusercontent.com/ShaunakInamdar/kindle-lcdhome/main/lcdhome.koplugin/"
-Update.FILES = { "_meta.lua", "lcdhome_draw.lua", "lcdhome_screen.lua", "main.lua", "lcdhome_update.lua", "VERSION" }
+Update.FILES = { "_meta.lua", "lcdhome_draw.lua", "lcdhome_screen.lua", "lcdhome_paper.lua", "main.lua", "lcdhome_update.lua", "VERSION" }
 
 local function fetch(url, timeout)
     local http = require("socket.http")

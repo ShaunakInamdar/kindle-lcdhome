@@ -148,10 +148,28 @@ function LCDHome:latestPaper()
     return newest
 end
 
+-- Pull today's issue over Wi-Fi (into PAPERS), then open it. If the download
+-- can't happen (offline, no token), fall back to the newest copy already on disk.
 function LCDHome:openPaper()
-    if not self:open(self:latestPaper()) then
-        -- No EPUB yet: show the (likely empty) folder so you can see it and back out.
-        self:browse(_("Morning Paper"), PAPERS)
+    local NetworkMgr = require("ui/network/manager")
+    local function fetch_then_open()
+        UIManager:show(InfoMessage:new{ text = _("Fetching today's paper…"), timeout = 2 })
+        UIManager:nextTick(function()
+            local path, err = require("lcdhome_paper").fetch(PAPERS)
+            if not self:open(path or self:latestPaper()) then
+                self:browse(_("Morning Paper"), PAPERS)
+                if err then say(err) end
+            end
+        end)
+    end
+    if NetworkMgr:isConnected() then
+        fetch_then_open()
+    elseif self:latestPaper() then
+        -- Offline but an earlier issue is here: open it rather than stalling on Wi-Fi.
+        self:open(self:latestPaper())
+    else
+        -- Nothing local yet: bring Wi-Fi up, then fetch.
+        NetworkMgr:runWhenConnected(fetch_then_open)
     end
 end
 
