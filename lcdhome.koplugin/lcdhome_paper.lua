@@ -18,7 +18,7 @@ local Paper = {}
 
 -- GitHub "contents" API, raw media type: returns the file's bytes directly,
 -- one host, no redirect, up to 100 MB. ?ref=paper selects the publish branch.
-Paper.API = "https://api.github.com/repos/ShaunakInamdar/morning-paper/contents/paper/"
+Paper.API = "https://api.github.com/repos/ShaunakInamdar/morning-paper/contents/"
 Paper.REF = "?ref=paper"
 Paper.TOKEN_FILE = DataStorage:getSettingsDir() .. "/morning_paper_token.txt"
 
